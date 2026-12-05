@@ -1,0 +1,16 @@
+# PyTorch：使用 GPU 时，可先安装与本机 CUDA 匹配的版本。
+torch
+
+# Dataset loading and tokenization
+datasets
+tokenizers
+
+# Configuration, progress display, and training logs
+PyYAML
+tqdm
+tensorboard
+
+# Translation metrics
+sacrebleu
+torchmetrics
+matplotlib

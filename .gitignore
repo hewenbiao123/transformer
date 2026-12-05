@@ -1,0 +1,34 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE and editor settings
+.idea/
+.vscode/
+
+# Downloaded or generated corpus files; keep tokenizer JSON files available for inference
+data/raw/
+data/processed/
+data/corpora/**/raw/
+data/corpora/**/processed/
+
+# Training outputs and model weights
+outputs/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+events.out.tfevents.*
+
+# OS files
+.DS_Store
+Thumbs.db

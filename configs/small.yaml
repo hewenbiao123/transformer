@@ -1,0 +1,31 @@
+# 小模型调试配置：从项目根目录运行 python -m src.main --config configs/small.yaml
+tokenizer:
+  min_frequency: 2
+
+dataset:
+  dataset_path: "Helsinki-NLP/opus_openoffice"
+  dataset_name: "en_GB-zh_CN"
+  data_root: "data/corpora"
+  source_language: "en_GB"
+  target_language: "zh_CN"
+  train_ratio: 0.8
+  validation_ratio: 0.1
+  test_ratio: 0.1
+  seed: 42
+
+model:
+  encoder_seq_len: 192
+  num_encoder_layers: 2
+  decoder_seq_len: 179
+  num_decoder_layers: 2
+  d_model: 256
+  d_ff: 1024
+  h: 4
+  dropout: 0.1
+
+train:
+  batch_size: 2
+  epochs: 2
+  learning_rate: 0.0001
+  run_dir: "outputs/small001"
+  resume_from: null

@@ -1,0 +1,35 @@
+
+tokenizer:
+  min_frequency: 2
+
+dataset:
+  dataset_path: "Helsinki-NLP/opus_openoffice"
+  dataset_name: "en_GB-zh_CN"
+  data_root: "data/corpora"
+  source_language: "en_GB"
+  target_language: "zh_CN"
+  train_ratio: 0.8
+  validation_ratio: 0.1
+  test_ratio: 0.1
+  seed: 42
+
+model:
+  # 源句最多 190 个 token，额外预留 SOS 和 EOS 两个位置。
+  encoder_seq_len: 192
+  num_encoder_layers: 6
+  # 目标句最多 178 个 token；decoder_input 加 SOS，label 加 EOS，各占一个位置。
+  decoder_seq_len: 179
+  num_decoder_layers: 6
+  d_model: 512
+  d_ff: 2048
+  h: 8
+  dropout: 0.1
+
+  
+train:
+  batch_size: 8
+  epochs: 20
+  learning_rate: 0.0001
+  run_dir: "outputs/default001"
+  resume_from: null
+

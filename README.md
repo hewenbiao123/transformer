@@ -79,7 +79,7 @@ python -m src.main --mode train --config configs/default.yaml
 
 第一次运行时，若本地没有数据集缓存，程序会从 Hugging Face 加载数据并保存到 `data_root/<数据集作者>/<数据集>/<配置名>/raw/<split>/`。当前配置对应 `data/corpora/Helsinki-NLP/opus_openoffice/en_GB-zh_CN/`。tokenizer 根据当前数据集、语言对和 `min_frequency` 保存在同一目录下的 `tokenizers/min_frequency_<值>/`，避免不同语料或 BPE 频次共用词表。训练按配置划分训练集、验证集和测试集；每轮结束后会在验证集上自回归生成译文并计算 CER、BLEU，训练结束时再加载验证损失最低的检查点评估测试集。验证集生成使用贪心解码，会增加每轮训练耗时。
 
-### 查看训练曲线
+#### 查看训练曲线
 
 以 `small.yaml` 为例，训练后在项目根目录运行：
 
@@ -99,7 +99,7 @@ tensorboard --logdir outputs/small001/logs
 
 使用 `default.yaml` 时，将日志目录换成 `outputs/default001/logs`。日志目录由配置项 `train.run_dir` 决定。
 
-### 导出 PNG 图片
+#### 导出 PNG 图片
 
 如需将 TensorBoard 曲线保存为静态图片，运行：
 

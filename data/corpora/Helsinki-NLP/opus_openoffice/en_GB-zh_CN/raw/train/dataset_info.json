@@ -1,0 +1,41 @@
+{
+  "builder_name": "parquet",
+  "citation": "",
+  "config_name": "en_GB-zh_CN",
+  "dataset_name": "opus_openoffice",
+  "dataset_size": 5424865,
+  "description": "",
+  "download_checksums": {
+    "hf://datasets/Helsinki-NLP/opus_openoffice@cba6a33cf9a39667ed21151b5dd767e6bb27a34c/en_GB-zh_CN/train-00000-of-00001.parquet": {
+      "num_bytes": 2663377,
+      "checksum": null
+    }
+  },
+  "download_size": 2663377,
+  "features": {
+    "translation": {
+      "languages": [
+        "en_GB",
+        "zh_CN"
+      ],
+      "_type": "Translation"
+    }
+  },
+  "homepage": "",
+  "license": "",
+  "size_in_bytes": 8088242,
+  "splits": {
+    "train": {
+      "name": "train",
+      "num_bytes": 5424865,
+      "num_examples": 69400,
+      "dataset_name": "opus_openoffice"
+    }
+  },
+  "version": {
+    "version_str": "0.0.0",
+    "major": 0,
+    "minor": 0,
+    "patch": 0
+  }
+}

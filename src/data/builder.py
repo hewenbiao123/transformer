@@ -38,10 +38,15 @@ def split_dataset_raw(
 
     train_dataset_size = int(train_ration * len(dataset_raw))
     validation_dataet_size = int(validation_ration * len(dataset_raw))
-    test_dataset_raw = len(dataset_raw) - train_dataset_size - validation_dataet_size
+    test_dataset_size = len(dataset_raw) - train_dataset_size - validation_dataet_size
+    print(
+            f"Train dataset size: {train_dataset_size}\n"
+            f"Validation dataset size: {validation_dataet_size}\n"
+            f"Test dataset size: {test_dataset_size}\n"
+        )
     
     # 先划分测试集合，再从剩余部分划分训练集和验证集
-    split_raw = dataset_raw.train_test_split(test_size=test_dataset_raw, seed=seed)
+    split_raw = dataset_raw.train_test_split(test_size=test_dataset_size, seed=seed)
     test_dataset_raw = split_raw["test"]
 
     split_raw = split_raw["train"].train_test_split(train_size=train_dataset_size, seed=seed)
